@@ -1,0 +1,3 @@
+[
+	{ "keys": ["super+alt+down"], "command": "duplicate_line" },
+]
