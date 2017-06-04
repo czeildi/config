@@ -1,0 +1,17 @@
+# Git
+alias ga='git add'
+alias gd='git difftool'
+alias gst='git status'
+alias gp='git push'
+alias gu='git pull'
+alias gc='git commit --verbose'
+alias gcm='git commit --message'
+alias gl="git log --graph --pretty='%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit"
+
+# Programs
+alias rstudio="open -a Rstudio"
+alias R="R --no-save"
+
+# Special commands
+alias mcran='mount -t smbfs //ildiko.czeller@venice.ett.local/storage/emarsys-cran ~/mount/emarsys-cran'
+
