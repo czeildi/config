@@ -1,0 +1,7 @@
+{
+    "goToStartOfCurrentScope" : "",
+    "insertChunkPython" : "Alt+Cmd+J",
+    "insertSnippet" : "Alt+S",
+    "knitDocument" : "Ctrl+Cmd+K",
+    "roxygenizePackage" : ""
+}
