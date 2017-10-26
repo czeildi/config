@@ -1,0 +1,18 @@
+// Place your settings in this file to overwrite the default settings
+{
+    "editor.fontSize": 13,
+    "editor.fontFamily": "Monaco",
+    "workbench.statusBar.visible": true,
+    "window.zoomLevel": 0,
+    "editor.lineNumbers": "on",
+    "workbench.colorTheme": "Cobalt2",
+    "workbench.iconTheme": "vscode-icons",
+    "editor.minimap.enabled": false,
+    "editor.detectIndentation": false,
+    "r.lintr.enabled": false,
+    "C_Cpp.intelliSenseEngine": "Default",
+    "files.autoSave": "afterDelay",
+    "terminal.integrated.shell.osx": "zsh",
+    "terminal.integrated.fontFamily": "Inconsolata for Powerline",
+    "terminal.integrated.fontSize": 14
+}
