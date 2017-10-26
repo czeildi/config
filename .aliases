@@ -12,6 +12,7 @@ alias gl="git log --graph --pretty='%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgre
 alias rstudio="open -a Rstudio"
 alias R="R --no-save"
 
+
 # Special commands
 alias mcran='mount -t smbfs //ildiko.czeller@venice.ett.local/storage/emarsys-cran ~/mount/emarsys-cran'
 
