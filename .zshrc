@@ -51,7 +51,10 @@ HIST_STAMPS="yyyy-mm-dd"
 # Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git, zsh-completions, docker, virtualenv, pep8, npm, brew, z)
+plugins=(git, zsh-completions, docker, python, virtualenv, virtualenvwrapper, pep8, npm, brew, z)
+
+# The next line enables shell command completion for gcloud.if [ -f '/Users/iczeller/work/google-cloud-sdk/completion.bash.inc' ]; then source '/Users/iczeller/work/google-cloud-sdk/completion.bash.inc'; fi
+
 
 source $ZSH/oh-my-zsh.sh
 
@@ -90,6 +93,10 @@ export PATH="/Users/iczeller/anaconda/bin:$PATH"
 export ANDROID_HOME=~/Library/Android/sdk
 export PATH=${PATH}:${ANDROID_HOME}/tools
 export PATH=${PATH}:${ANDROID_HOME}/platform-tools
+
+
+source /usr/local/bin/virtualenvwrapper.sh
+export PROJECT_HOME="$HOME/work/repos"
 
 # Set personal aliases, overriding those provided by oh-my-zsh libs,
 # plugins, and themes. Aliases can be placed here, though oh-my-zsh
