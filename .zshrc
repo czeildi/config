@@ -55,6 +55,8 @@ plugins=(git, zsh-completions, docker, python, virtualenv, virtualenvwrapper, pe
 
 # The next line enables shell command completion for gcloud.if [ -f '/Users/iczeller/work/google-cloud-sdk/completion.bash.inc' ]; then source '/Users/iczeller/work/google-cloud-sdk/completion.bash.inc'; fi
 
+fpath=(~/.zsh/completion $fpath)
+autoload -Uz compinit && compinit -i
 
 source $ZSH/oh-my-zsh.sh
 
@@ -76,7 +78,8 @@ fi
 # export ARCHFLAGS="-arch x86_64"
 
 # ssh
-# export SSH_KEY_PATH="~/.ssh/rsa_id"i
+# export SSH_KEY_PATH="~/.ssh/rsa_id"
+ssh-add -K
 
 export PATH="$PATH:`yarn global bin`"
 source $HOME/.aliases
