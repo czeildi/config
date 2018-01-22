@@ -18,7 +18,7 @@
 	],
 	"color_scheme": "Packages/Theme - Cobalt2/cobalt2.tmTheme",
 	"draw_white_space": "all",
-	"font_size": 14,
+	"font_size": 15,
 	"ignored_packages":
 	[
 		"Vintage"
@@ -27,5 +27,6 @@
 	"mdpopups.use_sublime_highlighter": null,
 	"scroll_past_end": true,
 	"tab_size": 4,
-	"theme": "Cobalt2.sublime-theme"
+	"theme": "Cobalt2.sublime-theme",
+	"translate_tabs_to_spaces": true
 }
