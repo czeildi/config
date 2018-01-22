@@ -13,6 +13,7 @@ alias rstudio="open -a Rstudio"
 alias R="R --no-save"
 
 
-# Special commands
-alias mcran='mount -t smbfs //ildiko.czeller@venice.ett.local/storage/emarsys-cran ~/mount/emarsys-cran'
+# mount
+alias mdrat='mount_smbfs //ildiko.czeller@venice.ett.local/storage/dratrepo ~/work/dratrepo'
 
+alias umdrat='umount ~/work/dratrepo'
