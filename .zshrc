@@ -51,9 +51,7 @@ HIST_STAMPS="yyyy-mm-dd"
 # Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git, zsh-completions, docker, python, virtualenv, virtualenvwrapper, pep8, npm, brew, z)
-
-# The next line enables shell command completion for gcloud.if [ -f '/Users/iczeller/work/google-cloud-sdk/completion.bash.inc' ]; then source '/Users/iczeller/work/google-cloud-sdk/completion.bash.inc'; fi
+plugins=(z vscode zsh-autosuggestions)
 
 fpath=(~/.zsh/completion $fpath)
 autoload -Uz compinit && compinit -i
@@ -77,29 +75,8 @@ fi
 # Compilation flags
 # export ARCHFLAGS="-arch x86_64"
 
-# ssh
-# export SSH_KEY_PATH="~/.ssh/rsa_id"
-ssh-add -K
-
 export PATH="$PATH:`yarn global bin`"
 source $HOME/.aliases
-
-eval "$(rbenv init -)"
-
-# added by Anaconda 2.3.0 installer
-export PATH="//anaconda/bin:$PATH"
-
-export PATH="$HOME/.rbenv/shims:$PATH"
-
-# added by Anaconda2 4.0.0 installer
-export PATH="/Users/iczeller/anaconda/bin:$PATH"
-export ANDROID_HOME=~/Library/Android/sdk
-export PATH=${PATH}:${ANDROID_HOME}/tools
-export PATH=${PATH}:${ANDROID_HOME}/platform-tools
-
-
-source /usr/local/bin/virtualenvwrapper.sh
-export PROJECT_HOME="$HOME/work/repos"
 
 # Set personal aliases, overriding those provided by oh-my-zsh libs,
 # plugins, and themes. Aliases can be placed here, though oh-my-zsh
@@ -109,3 +86,29 @@ export PROJECT_HOME="$HOME/work/repos"
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
+
+export JAVA_HOME=`/usr/libexec/java_home -v 1.8`
+
+# export GITHUB_PAT=...
+
+# nvm
+export NVM_DIR="$HOME/.nvm"
+. "/usr/local/opt/nvm/nvm.sh"
+
+export PATH="/usr/local/opt/gradle@2.14/bin:$PATH"
+export PATH="/usr/local/opt/protobuf@2.6/bin:$PATH"
+export PATH="/Applications:$PATH"
+
+export PATH="/usr/local/opt/ruby/bin:$PATH"
+export PATH="$HOME/.gem/ruby/2.7.0/bin:$PATH"
+export CLOUDSDK_PYTHON="/usr/local/bin/python"
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/Users/iczeller/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/iczeller/google-cloud-sdk/path.zsh.inc'; fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f '/Users/iczeller/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/iczeller/google-cloud-sdk/completion.zsh.inc'; fi
+
+export GPG_TTY=$(tty)
+
+alias crp='python3 /Users/iczeller/work/data-repos/cli-tool-for-r-proj-skeleton/r_project_setup.py'
