@@ -1,0 +1,44 @@
+{
+  "save_workspace": "never",
+  "load_workspace": false,
+  "initial_working_directory": "~/Documents",
+  "insert_native_pipe_operator": true,
+  "scroll_past_end_of_document": true,
+  "highlight_r_function_calls": true,
+  "rainbow_parentheses": true,
+  "auto_append_newline": true,
+  "strip_trailing_whitespace": true,
+  "auto_save_on_blur": true,
+  "syntax_color_console": true,
+  "editor_theme": "Dracula",
+  "posix_terminal_shell": "bash",
+  "panes": {
+      "quadrants": [
+          "Source",
+          "TabSet1",
+          "Console",
+          "TabSet2"
+      ],
+      "tabSet1": [
+          "Environment",
+          "History",
+          "Connections",
+          "Build",
+          "VCS",
+          "Tutorial",
+          "Presentation"
+      ],
+      "tabSet2": [
+          "Files",
+          "Plots",
+          "Packages",
+          "Help",
+          "Viewer",
+          "Presentations"
+      ],
+      "hiddenTabSet": [],
+      "console_left_on_top": false,
+      "console_right_on_top": true,
+      "additional_source_columns": 0
+  }
+}

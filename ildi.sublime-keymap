@@ -1,5 +1,0 @@
-[
-	{ "keys": ["super+alt+down"], "command": "duplicate_line" },
-	{ "keys": ["super+shift+c"], "command": "toggle_comment", "args": { "block": false}}
-]
-
