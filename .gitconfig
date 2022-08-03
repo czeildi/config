@@ -1,0 +1,12 @@
+[gpg]
+	program = gpg
+[user]
+	signingkey = 743F334DBA176AFD
+	email = czeildi@gmail.com
+	name = Ildiko Czeller
+[commit]
+	gpgsign = true
+[pull]
+	rebase = true
+[rebase]
+	autoStash = true
