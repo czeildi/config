@@ -1,5 +1,7 @@
 # Git
 alias gl="git log --graph --pretty='%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit"
+# with GPG signature
+# alias gl="git log --graph --pretty='%Cred%h%Creset -%s %C(bold blue)<%an>%Creset %C(yellow)%d%Creset %Cgreen GPG:%GK' --abbrev-commit"
 
 # Programs
 alias rstudio="open -a Rstudio"
