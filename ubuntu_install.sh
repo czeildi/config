@@ -9,7 +9,6 @@ cat ~/.ssh/id_rsa.pub
 sudo apt-get install libssl-dev
 sudo apt-get install libssh2-1-dev
 sudo apt-get install libcurl4-openssl-dev
-sudo apt-get install sudo apt-get install libapparmor-dev
 sudo apt-get install libapparmor-dev
 sudo apt-get install libgpgme11-dev
 sudo apt-get install libxml2-dev

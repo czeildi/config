@@ -1,0 +1,11 @@
+# Bash settings. install.sh makes ~/.bashrc source this file (at the end, so these win).
+
+# History: keep a lot, skip duplicates and space-prefixed commands,
+# and append instead of overwriting so several terminals / tmux panes don't clobber each other.
+HISTSIZE=50000           # commands kept in memory
+HISTFILESIZE=50000       # lines kept in ~/.bash_history
+HISTCONTROL=ignoreboth   # ignorespace + ignoredups
+shopt -s histappend
+
+# Write each command to the history file right away, so new panes see it.
+PROMPT_COMMAND="history -a${PROMPT_COMMAND:+; $PROMPT_COMMAND}"

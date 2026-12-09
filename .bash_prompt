@@ -1,0 +1,10 @@
+# Prompt: current folder (not the full path) and git branch, e.g.  config (main)$
+# Bash only. install.sh makes ~/.bashrc source this file.
+
+parse_git_branch() {
+  local branch
+  branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null) && echo " ($branch)"
+}
+
+# cyan folder name, yellow branch, then $
+PS1='\[\e[36m\]\W\[\e[0m\]\[\e[33m\]$(parse_git_branch)\[\e[0m\]\$ '

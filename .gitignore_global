@@ -1,0 +1,13 @@
+# Ignored in every repo (git config core.excludesFile, set in .gitconfig).
+# Project-specific ignores still belong in each repo's own .gitignore.
+
+# R / RStudio
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.httr-oauth
+
+# Editors
+*.swp
+*~
