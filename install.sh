@@ -20,7 +20,18 @@ for path in "$repo"/.[!.]*; do
   echo "linked $target -> $path"
 done
 
-# 2. Make the shells load the aliases (and, in bash, the prompt).
+# 2. Include the shared git settings in this machine's own ~/.gitconfig (created if missing).
+#    ~/.gitconfig itself is not replaced: identity and signing key differ per machine and stay there.
+#    The path uses ~ so the same line also works in a copy of this file on another machine
+#    (e.g. the .gitconfig VS Code copies into dev containers), as long as the repo is at ~/config.
+include='~/config/gitconfig'
+if ! git config --global --get-all include.path 2>/dev/null | grep -qxF "$include"; then
+  git config --global --add include.path "$include"
+  echo "added include of $include to ~/.gitconfig"
+fi
+[ "$repo" = "$HOME/config" ] || echo "warning: repo is at $repo, but ~/.gitconfig includes ~/config/gitconfig" >&2
+
+# 3. Make the shells load the aliases (and, in bash, the prompt).
 #    The marker line keeps this from being added twice.
 marker="# >>> config repo >>>"
 

@@ -8,9 +8,9 @@ Settings for the programs I use: shell aliases and prompt, git, RStudio, VS Code
 |---|---|---|
 | `.aliases` | Shell aliases (bash and zsh) | yes, linked to `~/.aliases` |
 | `.bash_prompt` | Bash prompt: current folder and git branch | yes, linked to `~/.bash_prompt` |
-| `.bash_settings` | Bash history: 50k commands, no duplicates, shared between terminals | yes, linked to `~/.bash_settings` |
+| `.bash_settings` | Bash history (50k commands, no duplicates, shared between terminals) | yes, linked to `~/.bash_settings` |
 | `.inputrc` | Readline: ↑/↓ search history by prefix, case-insensitive completion | yes, linked to `~/.inputrc` |
-| `.gitconfig` | Git identity, pull/rebase defaults, moved-line diff colors, `git cleanup` alias; includes `~/.gitconfig.local` | yes, linked to `~/.gitconfig` |
+| `gitconfig` | Shared git settings: pull/rebase defaults, moved-line diff colors, `git cleanup` alias, global ignore file | included from `~/.gitconfig` |
 | `.gitignore_global` | Files ignored in every repo (R history and workspace, editor swap files) | yes, linked to `~/.gitignore_global` |
 | `.tmux.conf` | tmux: mouse, 50k scrollback, numbering from 1 | yes, linked to `~/.tmux.conf` |
 | `rstudio/rstudio-prefs.json` | RStudio preferences | no, copy to `~/.config/rstudio/` by hand |
@@ -23,25 +23,20 @@ git clone https://github.com/czeildi/config.git ~/config
 ~/config/install.sh
 ```
 
-`install.sh` symlinks every dotfile at the repo root into `$HOME` (an existing file is kept as `<name>.bak`) and adds a few lines to `~/.bashrc` (and `~/.zshrc` if present) that load `~/.aliases`, the prompt and the bash settings. It is safe to run more than once. Because the files are symlinks, edits in `$HOME` are edits in this repo: commit them from `~/config`.
+`install.sh` symlinks every dotfile at the repo root into `$HOME` (an existing file is kept as `<name>.bak`), adds the shared git settings to `~/.gitconfig` (see below), and adds a few lines to `~/.bashrc` (and `~/.zshrc` if present) that load `~/.aliases`, the prompt and the bash settings. It is safe to run more than once. Because the files are symlinks, edits in `$HOME` are edits in this repo: commit them from `~/config`.
 
 To add a new dotfile, put it at the repo root and rerun `install.sh`.
 
-### Machine-specific git settings
+### Git identity and signing stay per machine
 
-`.gitconfig` includes `~/.gitconfig.local`, which is not in this repo, for settings that only work on some machines. Commit signing goes there, on machines that have the GPG key:
+`install.sh` doesn't replace `~/.gitconfig`. It adds one line to it (creating the file if needed):
 
 ```ini
-# ~/.gitconfig.local
-[gpg]
-	program = gpg
-[user]
-	signingkey = 743F334DBA176AFD
-[commit]
-	gpgsign = true
+[include]
+	path = ~/config/gitconfig
 ```
 
-Machines without the file (for example dev containers) commit unsigned instead of failing.
+Name, email, signing key and `commit.gpgsign` stay in each machine's own `~/.gitconfig`, because they differ between machines. On a new machine, set them there, e.g. `git config --global user.email ...`. Dev containers get them from the `.gitconfig` VS Code copies in, and the include line in that copy works as long as this repo is cloned to `~/config` (the `dotfiles.targetPath` below).
 
 ### `git cleanup`
 

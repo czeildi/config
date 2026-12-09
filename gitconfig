@@ -1,6 +1,8 @@
-[user]
-	email = czeildi@gmail.com
-	name = Ildiko Czeller
+# Git settings shared by every machine. install.sh adds this file to ~/.gitconfig with
+#   [include] path = ~/config/gitconfig
+# Identity (user.name, user.email) and signing (user.signingkey, commit.gpgsign) are NOT here:
+# they differ per machine and stay in that machine's own ~/.gitconfig.
+
 [pull]
 	rebase = true
 [rebase]
@@ -12,9 +14,3 @@
 	colorMovedWS = allow-indentation-change
 [alias]
 	cleanup = !git fetch --prune && git for-each-ref refs/heads --format=\"%(refname:short) %(upstream:track)\" | awk \"\\$2==\\\"[gone]\\\"{print \\$1}\" | xargs git branch -D
-
-# Machine-specific settings (e.g. GPG commit signing) live in ~/.gitconfig.local,
-# which is not in this repo. Git ignores this include if the file doesn't exist.
-# Kept last so the local file can override anything above.
-[include]
-	path = ~/.gitconfig.local
